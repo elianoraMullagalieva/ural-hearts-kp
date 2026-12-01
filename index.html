@@ -64,7 +64,8 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .brand{display:flex;align-items:center;gap:.75rem;font-size:var(--fs-meta);line-height:1.25}
 .brand .mk{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--stone);display:grid;place-items:center;flex:none}
 .brand .mk img{width:1.6rem}
-.brand b{font-weight:500;display:block}
+.brand b{font-weight:500;display:block;white-space:nowrap}
+.brand b .x{color:inherit}
 .brand span{color:var(--grey)}
 .nav{display:flex;gap:1.75rem;font-size:var(--fs-meta);color:var(--grey)}
 .nav a:hover{color:var(--ink)}
@@ -78,45 +79,46 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .site .ph video,.site .ph img{width:100%;height:100%;object-fit:cover}
 .site .logo{position:absolute;left:3.2cqw;top:2.8cqw;width:11cqw}
 .site .menu{position:absolute;right:2.4cqw;top:2.4cqw;display:flex;gap:.7cqw;align-items:center;z-index:3}
-.site .menu .k{height:3.1cqw;padding:0 1.5cqw;border-radius:99px;background:#fff;display:flex;align-items:center;gap:.6cqw;font-size:1.05cqw;font-weight:500;color:var(--ink)}
+.site .menu .k{height:max(3.1cqw,30px);padding:0 1.5cqw;border-radius:99px;background:#fff;display:flex;align-items:center;gap:.6cqw;font-size:max(1.05cqw,11px);font-weight:500;color:var(--ink)}
 .site .menu .k img{width:1.3cqw}
-.site .menu .b{width:3.1cqw;height:3.1cqw;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.site .menu .b{width:max(3.1cqw,30px);height:max(3.1cqw,30px);border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
 .site .menu .b i{display:block;width:1.1cqw;height:1px;background:var(--ink);box-shadow:0 .32cqw 0 var(--ink),0 -.32cqw 0 var(--ink)}
 .site .h{position:absolute;left:0;right:0;top:34%;padding-left:9cqw;font-weight:400;font-size:5.4cqw;line-height:1.04;letter-spacing:var(--tr-display);z-index:2;pointer-events:none}
 .site .h.dark{color:var(--ink);clip-path:inset(0 54% 0 0)}
 .site .h.white{color:#fff;clip-path:inset(0 0 0 46%)}
-.site .sub{position:absolute;left:9cqw;top:56%;width:27cqw;font-size:1.15cqw;line-height:1.5;color:#55514c}
-.site .links{position:absolute;left:3.2cqw;bottom:3cqw;display:grid;gap:.25cqw;font-size:1cqw;color:#55514c}
+.site .sub{position:absolute;left:9cqw;top:56%;width:27cqw;font-size:max(1.15cqw,12.5px);line-height:1.5;color:#55514c}
+.site .links{position:absolute;left:3.2cqw;bottom:3cqw;display:grid;gap:.25cqw;font-size:max(1cqw,11.5px);color:#55514c}
 .site .links b{font-weight:500;color:var(--ink)}
-.site .card{position:absolute;right:2.4cqw;bottom:2.4cqw;width:23cqw;background:#fff;border-radius:1.4cqw;padding:.8cqw;display:grid;grid-template-columns:8.5cqw 1fr;gap:1cqw;z-index:3}
-.site .card img{width:100%;height:8.5cqw;object-fit:cover;border-radius:.9cqw}
-.site .card small{display:flex;align-items:center;gap:.5cqw;font-size:.85cqw;color:var(--grey)}
+.site .card{position:absolute;right:2.4cqw;bottom:2.4cqw;width:max(23cqw,262px);background:#fff;border-radius:1.4cqw;padding:max(.8cqw,8px);display:grid;grid-template-columns:max(8.5cqw,84px) 1fr;gap:max(1cqw,10px);z-index:3}
+.site .card>div{min-width:0;padding-right:max(.8cqw,10px)}
+.site .card img{width:100%;height:max(8.5cqw,84px);object-fit:cover;border-radius:.9cqw}
+.site .card small{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:max(.85cqw,11px);color:var(--grey)}
 .site .card small i{width:.55cqw;height:.55cqw;border-radius:50%;background:var(--dot)}
-.site .card b{display:block;font-weight:500;font-size:1.35cqw;line-height:1.12;letter-spacing:var(--tr-head);margin:.5cqw 0 .9cqw}
-.site .card span{display:inline-flex;height:2.3cqw;padding:0 1.1cqw;border-radius:99px;background:var(--ink);color:#fff;align-items:center;font-size:.9cqw}
-.site .dots{position:absolute;right:27.5cqw;bottom:3.4cqw;display:flex;gap:.45cqw;z-index:3}
+.site .card b{display:block;font-weight:500;font-size:max(1.35cqw,14px);line-height:1.12;letter-spacing:var(--tr-head);margin:.5cqw 0 .9cqw}
+.site .card span{display:inline-flex;height:max(2.3cqw,28px);padding:0 max(1.1cqw,12px);border-radius:99px;background:var(--ink);color:#fff;align-items:center;font-size:max(.9cqw,12px)}
+.site .dots{position:absolute;right:calc(max(23cqw,262px) + 4.5cqw);bottom:3.4cqw;display:flex;gap:.45cqw;z-index:3}
 .site .dots i{width:.5cqw;height:.5cqw;border-radius:50%;background:rgba(255,255,255,.55)}
 .site .dots i:first-child{background:#fff}
 .hero-cap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem}
 
-@container (max-width:700px){
+@container (max-width:900px){
   .site{aspect-ratio:auto;height:auto;display:flex;flex-direction:column}
-  .site .ph{position:relative;width:100%;height:118cqw;order:1}
-  .site .logo{position:relative;left:auto;top:auto;width:34cqw;margin:5cqw 5cqw 4cqw;order:0}
-  .site .menu{top:4.2cqw;right:4cqw;gap:2cqw}
+  .site .ph{position:relative;width:100%;height:min(118cqw,600px);order:1}
+  .site .logo{position:relative;left:auto;top:auto;width:min(34cqw,170px);margin:min(5cqw,28px) min(5cqw,28px) min(4cqw,22px);order:0}
+  .site .menu{top:min(4.2cqw,22px);right:min(4cqw,24px);gap:2cqw}
   .site .menu .k{display:none}
-  .site .menu .b{width:10cqw;height:10cqw}
-  .site .menu .b i{width:3.6cqw;box-shadow:0 1.1cqw 0 var(--ink),0 -1.1cqw 0 var(--ink)}
-  .site .h{top:auto;bottom:auto;position:absolute;left:0;padding:0 5cqw;font-size:11cqw;margin-top:calc(19cqw + 6cqw)}
+  .site .menu .b{width:min(10cqw,42px);height:min(10cqw,42px)}
+  .site .menu .b i{width:min(3.6cqw,15px);box-shadow:0 min(1.1cqw,5px) 0 var(--ink),0 calc(-1 * min(1.1cqw,5px)) 0 var(--ink)}
+  .site .h{bottom:auto;position:absolute;left:0;padding:0 min(5cqw,28px);font-size:min(11cqw,60px);margin-top:0}
   .site .h.dark{display:none}
-  .site .h.white{clip-path:none;top:16cqw}
-  .site .sub{position:relative;left:auto;top:auto;width:auto;font-size:4cqw;order:2;padding:5cqw 5cqw 0}
+  .site .h.white{clip-path:none;top:calc(min(34cqw,170px) * .18 + min(9cqw,50px) + min(10cqw,60px))}
+  .site .sub{position:relative;left:auto;top:auto;width:auto;max-width:560px;font-size:min(4cqw,17px);order:2;padding:min(5cqw,28px) min(5cqw,28px) 0}
   .site .links{display:none}
-  .site .card{position:relative;right:auto;bottom:auto;width:auto;order:3;margin:5cqw;border-radius:5cqw;padding:2.6cqw;grid-template-columns:26cqw 1fr;gap:3.5cqw}
-  .site .card img{height:26cqw;border-radius:3.4cqw}
-  .site .card small{font-size:3.2cqw;gap:1.6cqw}.site .card small i{width:1.8cqw;height:1.8cqw}
-  .site .card b{font-size:4.6cqw;margin:1.6cqw 0 2.8cqw}
-  .site .card span{height:8cqw;padding:0 4cqw;font-size:3.4cqw}
+  .site .card{position:relative;right:auto;bottom:auto;width:auto;max-width:480px;order:3;margin:min(5cqw,28px);border-radius:min(5cqw,22px);padding:min(2.6cqw,12px);grid-template-columns:min(26cqw,120px) 1fr;gap:min(3.5cqw,16px)}
+  .site .card img{height:min(26cqw,120px);border-radius:min(3.4cqw,14px)}
+  .site .card small{font-size:min(3.2cqw,14px);gap:6px}.site .card small i{width:7px;height:7px}
+  .site .card b{font-size:min(4.6cqw,20px);margin:6px 0 12px}
+  .site .card span{height:min(8cqw,38px);padding:0 min(4cqw,18px);font-size:min(3.4cqw,14px)}
   .site .dots{display:none}
 }
 
@@ -185,8 +187,8 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .route .stats small{display:block;font-size:11.5px;color:var(--grey)}
 .route .stats b{font-weight:500;font-size:17px;letter-spacing:var(--tr-body)}
 .route .panel p{font-size:13.5px;line-height:1.5;color:#4a4743}
-.route .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.route .buy b{font-weight:500;font-size:22px;letter-spacing:var(--tr-head)}
+.route .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.route .buy b{white-space:nowrap;font-weight:500;font-size:22px;letter-spacing:var(--tr-head)}
 .route .buy b small{display:block;font-size:12px;color:var(--grey);font-weight:400;letter-spacing:0;margin-top:2px}
 .route .buy span{height:40px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;display:flex;align-items:center;font-size:13.5px}
 .route .map{position:relative}
@@ -287,6 +289,8 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 
 /* ============ адаптив ============ */
 @media (max-width:1100px){
+  .route{grid-template-columns:1fr}
+  .route .map{min-height:380px;order:-1}
   .pts{grid-template-columns:1fr 1fr}
   .idea{grid-template-columns:1fr}
   .style{grid-template-columns:1fr 1fr}
@@ -303,14 +307,17 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
   .pts{grid-template-columns:1fr}
   .style{grid-template-columns:1fr}
   .st{min-height:auto}
-  .route{grid-template-columns:1fr}
-  .route .map{min-height:360px;order:-1}
+  .dcard .top{aspect-ratio:4/5}
+  .dcard .mini{width:46%}
+  .dcard .acts{flex-wrap:wrap}
+  .dcard .acts span{padding:0 12px}
   .cat .row{grid-template-columns:1fr 1fr}
   .adm{grid-template-columns:1fr}
   .go .steps{grid-template-columns:1fr}
   .stick .pair{height:2.75rem;font-size:.95rem;padding-left:1.1rem}
   .stick .pair .i{width:1.9rem;height:1.9rem}
 }
+@media (max-width:480px){.brand b .x{display:none}}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;filter:none;transition:none}}
 </style>
 </head>
@@ -319,7 +326,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 
 <header class="stick">
   <div class="wrap topbar">
-    <div class="brand"><span class="mk"><img src="assets/brand/UH_mark_color.svg" alt=""></span><div><b>Ural Hearts · сайт клуба</b><span>Коммерческое предложение, 01.12.2026</span></div></div>
+    <div class="brand"><span class="mk"><img src="assets/brand/UH_mark_color.svg" alt=""></span><div><b>Ural Hearts<span class="x"> · сайт клуба</span></b><span>Коммерческое предложение, 01.12.2026</span></div></div>
     <nav class="nav"><a href="#research">Исследование</a><a href="#ideas">Идеи</a><a href="#style">Стиль</a><a href="#price">Цена</a></nav>
     <a class="pair" href="#price"><span>Смотреть цену</span><span class="i"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8 8 2M3 2h5v5"/></svg></span></a>
   </div>
@@ -338,7 +345,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
       <p class="sub">Клуб предпринимателей и руководителей. Горы, тайга, снег и вода, продуманный сервис и общий стол.</p>
       <div class="links"><b>/ Туры</b><span>Регулярные</span><span>Мероприятия</span><span>Гидроциклы</span><span>О клубе</span></div>
       <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <div class="card"><img src="assets/img/sheregesh-slope-1.jpg" alt=""><div><small><i></i>Ближайший выезд · 22–25 января</small><b>Флагманский Шерегеш</b><span>Подробнее</span></div></div>
+      <div class="card"><img src="assets/img/sheregesh-slope-1.jpg" alt=""><div><small><i></i>Ближайший · 22–25 января</small><b>Флагманский Шерегеш</b><span>Подробнее</span></div></div>
     </div>
   </div>
   <div class="hero-cap meta"><span>Концепт первого экрана. Видео — с экспедиции клуба на плато Путорана.</span><span>Светлый фон · цвет в фото · одна кнопка</span></div>
