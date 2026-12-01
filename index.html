@@ -8,14 +8,12 @@
 <meta property="og:title" content="Ural Hearts — предложение по сайту">
 <meta property="og:image" content="assets/video/plateau.jpg">
 <link rel="icon" href="assets/brand/UH_mark_color.svg">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/MedeoSans.woff2" crossorigin>
 <style>
-@font-face{font-family:"Medeo Sans";src:url(assets/fonts/MedeoSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(assets/fonts/InterTight.ttf) format("truetype");font-weight:100 900;font-display:swap}
 :root{
   --paper:#fff;--stone:#F2F2F0;--mist:#E5E5EA;--grey:#6C6C6C;--graphite:#1B1B1B;--ink:#080808;
   --cream:#F3F0EA;--dot:#F6931E;
-  --sans:"Medeo Sans","Helvetica Neue",Arial,sans-serif;
+  --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
   --r-lg:clamp(1.25rem,1rem + .5vw,1.5rem);--r-sm:14px;
   --gut:clamp(1rem,.3rem + 2.6vw,3.5rem);
@@ -23,30 +21,33 @@
   --head-gap:clamp(2rem,1.5rem + 1.5vw,3.5rem);
   --gap:clamp(.75rem,.5rem + .6vw,1.25rem);
   --pad:clamp(1.25rem,1rem + .8vw,2rem);
-  --fs-h2:clamp(2.25rem,1.4rem + 2.6vw,4.5rem);
-  --fs-h3:clamp(1.375rem,1.1rem + .8vw,2rem);
-  --fs-body:clamp(1.0625rem,1rem + .25vw,1.3125rem);
-  --fs-meta:clamp(1rem,.96rem + .15vw,1.125rem);
+  /* шкала из токенов Сургай: 360→1440px */
+  --fs-h2:clamp(38px,calc(38px + 34 * (100vw - 360px) / 1080),72px);
+  --fs-h3:clamp(25px,calc(25px + 5 * (100vw - 360px) / 1080),30px);
+  --fs-lead:clamp(18px,calc(18px + 2 * (100vw - 360px) / 1080),20px);
+  --fs-body:clamp(16px,calc(16px + 1 * (100vw - 360px) / 1080),17px);
+  --fs-meta:clamp(14px,calc(14px + 1 * (100vw - 360px) / 1080),15px);
+  --tr-display:-.04em;--tr-head:-.025em;--tr-body:-.005em;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);line-height:1.5;letter-spacing:var(--tr-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video,svg{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
-h2{font-size:var(--fs-h2);line-height:1.02;letter-spacing:-.028em;max-width:18ch}
+h2{font-size:var(--fs-h2);line-height:1.04;letter-spacing:var(--tr-display);max-width:18ch}
 h2 .g,.g{color:var(--grey);font-weight:400}
-h3{font-size:var(--fs-h3);line-height:1.12;letter-spacing:-.018em}
+h3{font-size:var(--fs-h3);line-height:1.12;letter-spacing:var(--tr-head)}
 p{margin:0;max-width:65ch;text-wrap:pretty}
 .meta{font-size:var(--fs-meta);color:var(--grey);line-height:1.4}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .wrap{max-width:1600px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
 .sec{padding-block:var(--sec)}
 .sec-head{display:grid;gap:1.25rem;margin-bottom:var(--head-gap);justify-items:start}
-.sec-head .lead{color:var(--grey);max-width:44ch}
+.sec-head .lead{color:var(--grey);max-width:44ch;font-size:var(--fs-lead)}
 .kicker{display:inline-flex;padding:.45rem 1rem;border:1px solid var(--mist);border-radius:999px;font-size:var(--fs-meta);line-height:1}
-.pair{display:inline-flex;align-items:center;gap:.875rem;height:3.25rem;padding:0 .5rem 0 1.5rem;border-radius:999px;background:var(--ink);color:#fff;font-size:1.0625rem;font-weight:500;white-space:nowrap;transition:transform .3s var(--ease),background .3s}
+.pair{display:inline-flex;align-items:center;gap:.875rem;height:3.25rem;padding:0 .5rem 0 1.5rem;border-radius:999px;background:var(--ink);color:#fff;font-size:var(--fs-body);font-weight:500;white-space:nowrap;transition:transform .3s var(--ease),background .3s}
 .pair .i{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:#fff;color:var(--ink);flex:none}
 .pair .i svg{width:.7rem;height:.7rem;transition:transform .35s var(--ease)}
 .pair:hover{transform:translateY(-2px);background:#2a2a2a}
@@ -72,7 +73,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 /* ============ HERO: концепт первого экрана ============ */
 .hero{padding-top:.5rem}
 .cx{container-type:inline-size}
-.site{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--cream);aspect-ratio:16/9;font-family:"Inter Tight",var(--sans);letter-spacing:-.02em}
+.site{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--cream);aspect-ratio:16/9;font-family:var(--sans);letter-spacing:var(--tr-body)}
 .site .ph{position:absolute;top:0;right:0;bottom:0;width:54%}
 .site .ph video,.site .ph img{width:100%;height:100%;object-fit:cover}
 .site .logo{position:absolute;left:3.2cqw;top:2.8cqw;width:11cqw}
@@ -81,17 +82,17 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .site .menu .k img{width:1.3cqw}
 .site .menu .b{width:3.1cqw;height:3.1cqw;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
 .site .menu .b i{display:block;width:1.1cqw;height:1px;background:var(--ink);box-shadow:0 .32cqw 0 var(--ink),0 -.32cqw 0 var(--ink)}
-.site .h{position:absolute;left:0;right:0;top:34%;padding-left:9cqw;font-weight:300;font-size:5.6cqw;line-height:1;letter-spacing:-.045em;z-index:2;pointer-events:none}
+.site .h{position:absolute;left:0;right:0;top:34%;padding-left:9cqw;font-weight:400;font-size:5.4cqw;line-height:1.04;letter-spacing:var(--tr-display);z-index:2;pointer-events:none}
 .site .h.dark{color:var(--ink);clip-path:inset(0 54% 0 0)}
 .site .h.white{color:#fff;clip-path:inset(0 0 0 46%)}
-.site .sub{position:absolute;left:9cqw;top:56%;width:27cqw;font-size:1.15cqw;line-height:1.5;color:#55514c;letter-spacing:-.01em}
+.site .sub{position:absolute;left:9cqw;top:56%;width:27cqw;font-size:1.15cqw;line-height:1.5;color:#55514c}
 .site .links{position:absolute;left:3.2cqw;bottom:3cqw;display:grid;gap:.25cqw;font-size:1cqw;color:#55514c}
 .site .links b{font-weight:500;color:var(--ink)}
 .site .card{position:absolute;right:2.4cqw;bottom:2.4cqw;width:23cqw;background:#fff;border-radius:1.4cqw;padding:.8cqw;display:grid;grid-template-columns:8.5cqw 1fr;gap:1cqw;z-index:3}
 .site .card img{width:100%;height:8.5cqw;object-fit:cover;border-radius:.9cqw}
 .site .card small{display:flex;align-items:center;gap:.5cqw;font-size:.85cqw;color:var(--grey)}
 .site .card small i{width:.55cqw;height:.55cqw;border-radius:50%;background:var(--dot)}
-.site .card b{display:block;font-weight:500;font-size:1.35cqw;line-height:1.1;margin:.5cqw 0 .9cqw}
+.site .card b{display:block;font-weight:500;font-size:1.35cqw;line-height:1.12;letter-spacing:var(--tr-head);margin:.5cqw 0 .9cqw}
 .site .card span{display:inline-flex;height:2.3cqw;padding:0 1.1cqw;border-radius:99px;background:var(--ink);color:#fff;align-items:center;font-size:.9cqw}
 .site .dots{position:absolute;right:27.5cqw;bottom:3.4cqw;display:flex;gap:.45cqw;z-index:3}
 .site .dots i{width:.5cqw;height:.5cqw;border-radius:50%;background:rgba(255,255,255,.55)}
@@ -129,18 +130,17 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .pts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
 .pt{background:var(--stone);border-radius:var(--r-lg);padding:var(--pad);display:flex;flex-direction:column;gap:.9rem}
 .pt .n{font-size:var(--fs-meta);color:var(--grey)}
-.pt h3{font-size:clamp(1.2rem,1rem + .5vw,1.5rem)}
 .pt dl{margin:0;display:grid;gap:.75rem}
-.pt dt{font-size:.875rem;color:var(--grey);margin-bottom:.15rem}
-.pt dd{margin:0;font-size:1rem;line-height:1.45}
+.pt dt{font-size:var(--fs-meta);color:var(--grey);margin-bottom:.15rem}
+.pt dd{margin:0;font-size:var(--fs-body);line-height:1.5}
 
 /* ============ Идеи ============ */
 .ideas{display:grid;gap:clamp(3rem,2rem + 3vw,6rem)}
 .idea{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(1.5rem,1rem + 2vw,4rem);align-items:center}
 .idea .txt{display:grid;gap:1rem;align-content:start}
-.idea .txt .meta{display:block}
+.idea .txt .n{font-size:var(--fs-meta);color:var(--grey)}
 .idea .txt p{color:var(--grey)}
-.idea .txt ul{margin:.5rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:1rem}
+.idea .txt ul{margin:.25rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:var(--fs-body)}
 .idea .txt li{display:flex;gap:.6rem}
 .idea .txt li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);margin-top:.6em;flex:none}
 .stage{background:var(--stone);border-radius:var(--r-lg);padding:clamp(1rem,.5rem + 2.5vw,3rem);overflow:hidden}
@@ -148,18 +148,18 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .ref{margin:.75rem 0 0;max-width:380px}
 .ref .im{border-radius:14px;overflow:hidden;border:1px solid var(--mist);aspect-ratio:4/3;background:var(--stone)}
 .ref .im img{width:100%;height:100%;object-fit:cover}
-.ref figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem;font-size:.875rem;color:var(--grey)}
+.ref figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem;font-size:var(--fs-meta);color:var(--grey)}
 .ref figcaption b{font-weight:500;color:var(--ink)}
 .refs-mini img{width:4.5rem;height:3.2rem;object-fit:cover;border-radius:8px;border:1px solid var(--mist)}
-.ui{font-family:"Inter Tight",var(--sans);letter-spacing:-.015em}
+.ui{font-family:var(--sans);letter-spacing:var(--tr-body)}
 
 /* A. карточка направления */
 .dcard{max-width:440px;margin:0 auto;background:#EDEAE4;border-radius:28px;padding:8px}
 .dcard .top{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.3}
 .dcard .top img{width:100%;height:100%;object-fit:cover}
 .dcard .tt{position:absolute;left:20px;top:18px;right:20px;color:var(--ink)}
-.dcard .tt small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3d3a36}
-.dcard .tt b{display:block;font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1;letter-spacing:-.04em;margin-top:8px}
+.dcard .tt small{font-size:13px;color:#3d3a36}
+.dcard .tt b{display:block;font-weight:400;font-size:30px;line-height:1.04;letter-spacing:var(--tr-head);margin-top:8px}
 .dcard .chips{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .dcard .chips span{font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(20,20,20,.82);color:#fff}
 .dcard .mini{position:absolute;right:12px;bottom:12px;width:44%;background:rgba(20,20,20,.9);border-radius:16px;padding:7px;color:#fff}
@@ -179,14 +179,14 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .route{display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border-radius:24px;overflow:hidden;min-height:440px}
 .route .panel{padding:26px 26px 24px;display:flex;flex-direction:column;gap:16px}
 .route .panel .bk{width:36px;height:36px;border-radius:50%;border:1px solid var(--mist);display:grid;place-items:center;font-size:15px}
-.route .panel h4{font-weight:400;font-size:clamp(24px,2.2vw,30px);line-height:1.05;letter-spacing:-.035em;margin-top:6px}
+.route .panel h4{font-weight:400;font-size:30px;line-height:1.04;letter-spacing:var(--tr-head);margin-top:6px}
 .route .panel .loc{font-size:13px;color:var(--grey)}
 .route .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--mist);border-bottom:1px solid var(--mist)}
 .route .stats small{display:block;font-size:11.5px;color:var(--grey)}
-.route .stats b{font-weight:500;font-size:17px}
+.route .stats b{font-weight:500;font-size:17px;letter-spacing:var(--tr-body)}
 .route .panel p{font-size:13.5px;line-height:1.5;color:#4a4743}
 .route .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.route .buy b{font-weight:500;font-size:22px;letter-spacing:-.03em}
+.route .buy b{font-weight:500;font-size:22px;letter-spacing:var(--tr-head)}
 .route .buy b small{display:block;font-size:12px;color:var(--grey);font-weight:400;letter-spacing:0;margin-top:2px}
 .route .buy span{height:40px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;display:flex;align-items:center;font-size:13.5px}
 .route .map{position:relative}
@@ -201,7 +201,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 
 /* C. каталог */
 .cat .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.cat .bar b{font-weight:300;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.04em}
+.cat .bar b{font-weight:400;font-size:30px;letter-spacing:var(--tr-head)}
 .cat .bar b span{color:#b4afa8}
 .cat .chips{display:flex;gap:6px;flex-wrap:wrap}
 .cat .chips span{font-size:12.5px;padding:6px 12px;border-radius:99px;background:#fff}
@@ -241,39 +241,38 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .st{background:var(--stone);border-radius:var(--r-lg);padding:var(--pad);display:flex;flex-direction:column;gap:.9rem;min-height:21rem}
 .st .n{font-size:var(--fs-meta);color:var(--grey)}
 .st .vis{flex:1;display:flex;align-items:center;justify-content:center;min-height:8rem}
-.st h3{font-size:clamp(1.2rem,1rem + .5vw,1.5rem)}
-.st p{font-size:1rem;color:var(--grey)}
+.st p{font-size:var(--fs-body);color:var(--grey)}
 .sw{display:flex;gap:.5rem;width:100%}
-.sw span{flex:1;aspect-ratio:1/1.15;border-radius:12px;display:flex;align-items:flex-end;padding:.5rem;font-size:.75rem;color:var(--grey);background:#fff}
+.sw span{flex:1;aspect-ratio:1/1.15;border-radius:12px;display:flex;align-items:flex-end;padding:.5rem;font-size:12px;color:var(--grey);background:#fff}
 .photo-vis{width:100%;height:9rem;border-radius:14px;overflow:hidden}
 .photo-vis img{width:100%;height:100%;object-fit:cover}
-.dotline{width:100%;background:#fff;border-radius:14px;padding:1rem;display:grid;gap:.55rem;font-family:"Inter Tight",var(--sans);font-size:.95rem}
+.dotline{width:100%;background:#fff;border-radius:14px;padding:1rem;display:grid;gap:.55rem;font-size:var(--fs-meta)}
 .dotline div{display:flex;justify-content:space-between;align-items:center;color:var(--grey)}
 .dotline div:first-child{color:var(--ink)}
 .dotline i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot);margin-right:.5rem}
-.aa{font-family:"Inter Tight",var(--sans);font-weight:300;font-size:clamp(4.5rem,3rem + 3vw,6.5rem);line-height:.9;letter-spacing:-.05em}
-.aa small{display:block;font-size:.9rem;letter-spacing:0;color:var(--grey);margin-top:.6rem;font-weight:400;text-align:center}
+.aa{font-family:var(--sans);font-weight:400;font-size:clamp(4.5rem,3rem + 3vw,6.5rem);line-height:.9;letter-spacing:var(--tr-display)}
+.aa small{display:block;font-size:var(--fs-meta);letter-spacing:0;color:var(--grey);margin-top:.6rem;font-weight:400;text-align:center}
 
 /* ============ Цена ============ */
 .price{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gap)}
 .pc{background:var(--stone);border-radius:var(--r-lg);padding:var(--pad)}
 .pc.dark{background:var(--graphite);color:#fff}
 .pc .hd{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem}
-.pc .big{font-size:clamp(2.5rem,1.8rem + 2vw,4rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.pc .big{font-size:var(--fs-h2);font-weight:500;letter-spacing:var(--tr-display);line-height:1}
 .pc .hd .meta{text-align:right}
 .pc.dark .meta{color:#9a9a9a}
 .rows{display:grid}
-.r{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:.8rem 0;border-top:1px solid rgba(8,8,8,.1);font-size:1rem;align-items:baseline}
+.r{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:.8rem 0;border-top:1px solid rgba(8,8,8,.1);font-size:var(--fs-body);align-items:baseline}
 .pc.dark .r{border-top-color:rgba(255,255,255,.12)}
-.r small{display:block;font-size:.875rem;color:var(--grey);margin-top:.15rem}
+.r small{display:block;font-size:var(--fs-meta);color:var(--grey);margin-top:.15rem}
 .pc.dark .r small{color:#9a9a9a}
 .r .num{font-weight:500}
 .r .new{display:inline-block;font-size:.72rem;padding:.15rem .5rem;border-radius:99px;background:#fff;color:var(--ink);margin-left:.5rem;vertical-align:.15em}
 .tag{display:inline-block;font-size:.72rem;padding:.15rem .5rem;border-radius:99px;border:1px solid var(--ink);margin-left:.5rem;vertical-align:.15em}
 .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--gap)}
-.terms .pc h4{font-weight:500;font-size:1.1rem;margin-bottom:.75rem}
-.terms .pc ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem;font-size:1rem;color:var(--grey)}
-.out{max-width:none;margin-top:var(--gap);padding:1rem 1.25rem;border:1px solid var(--mist);border-radius:var(--r-sm);font-size:1rem}
+.terms .pc h4{font-weight:500;font-size:var(--fs-h3);line-height:1.12;letter-spacing:var(--tr-head);margin-bottom:1rem}
+.terms .pc ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem;font-size:var(--fs-body);color:var(--grey)}
+.out{max-width:none;margin-top:var(--gap);padding:1rem 1.25rem;border:1px solid var(--mist);border-radius:var(--r-sm);font-size:var(--fs-body)}
 .out b{font-weight:500}
 
 /* ============ Ваш ход ============ */
@@ -282,8 +281,8 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 .go h2 .g{color:#8a8a8a}
 .go .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .go .steps div{border-top:1px solid rgba(255,255,255,.18);padding-top:1rem}
-.go .steps b{display:block;font-weight:500;font-size:1.1rem}
-.go .steps span{color:#9a9a9a;font-size:1rem}
+.go .steps b{display:block;font-weight:500;font-size:var(--fs-body)}
+.go .steps span{color:#9a9a9a;font-size:var(--fs-body)}
 .foot{padding:2rem 0 3rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 /* ============ адаптив ============ */
@@ -374,11 +373,11 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
   <div class="ideas">
 
     <article class="idea">
-      <div class="txt rv"><span class="meta">Блок 01 · Карточка направления</span><h3>Фото на всю карточку, факты таблетками</h3><p>Название и даты лежат прямо на небе, внизу короткое описание и две кнопки. Ролик с выезда — маленьким окном.</p>
+      <div class="txt rv"><span class="n">01</span><h3>Фото на всю карточку</h3><p>Название и даты лежат прямо на небе, внизу короткое описание и две кнопки. Ролик с выезда — маленьким окном.</p>
         <figure class="ref"><div class="im"><img src="assets/img/vref3.jpg" alt="Референс: карточка направления" loading="lazy" style="object-position:50% 35%"></div><figcaption><b>Референс</b><span>карточка спота: фото, таблетки, мини-окно</span></figcaption></figure></div>
       <div class="stage rv ui">
         <div class="dcard">
-          <div class="top"><img src="assets/img/place-manpupuner.jpg" alt="" loading="lazy">
+          <div class="top"><img src="assets/img/manpupuner-20.jpg" alt="" loading="lazy" style="object-position:50% 70%">
             <div class="tt"><small>Снегоходный тур</small><b>Плато<br>Маньпупунёр</b><div class="chips"><span>Март 2027</span><span>Коми</span><span>Снегоходы</span></div></div>
             <div class="mini"><div class="v"><img src="assets/img/card-manpupuner.jpg" alt="" loading="lazy"><i></i></div><b>Ролик с выезда</b><small>Семь столбов выветривания</small></div>
           </div>
@@ -389,7 +388,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
     </article>
 
     <article class="idea">
-      <div class="txt rv"><span class="meta">Блок 02 · Страница направления</span><h3>Маршрут нарисован прямо на фото</h3><p>Слева всё для решения: километры, часы, цена, одна кнопка. Справа — сама река и точки, которые увидит гость.</p>
+      <div class="txt rv"><span class="n">02</span><h3>Маршрут прямо на фото</h3><p>Слева всё для решения: километры, часы, цена, одна кнопка. Справа — сама река и точки, которые увидит гость.</p>
         <ul><li>Для гидроциклов, экспедиций и Шерегеша</li><li>Точка маршрута открывает фото и пару строк</li></ul>
         <figure class="ref"><div class="im"><img src="assets/img/vref1.jpg" alt="Референс: маршрут на фото" loading="lazy"></div><figcaption><b>Референс</b><span>маршрут пунктиром прямо на фото</span></figcaption></figure>
         <div class="refs-mini"><img src="assets/img/vref4.jpg" alt="Референс" loading="lazy" style="width:7rem;height:4.6rem;object-position:top"><img src="assets/img/vref5.jpg" alt="Референс" loading="lazy" style="width:7rem;height:4.6rem;object-position:top"></div></div>
@@ -404,18 +403,18 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
           </div>
           <div class="map">
             <img src="assets/img/chusovaya-jetski-02.jpg" alt="" loading="lazy">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 96 C 34 84, 22 74, 30 64 S 58 56, 56 46 S 40 34, 52 24 S 74 14, 70 6" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="0.5 9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:3.5px"/></svg>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 95 C 26 86, 14 74, 19 58 S 30 30, 37 9" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="0.5 9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:3.5px"/></svg>
             <span class="pin" style="left:30%;top:93%">1</span>
-            <span class="pin on" style="left:56%;top:47%">2</span>
-            <span class="pin" style="left:70%;top:8%">3</span>
-            <div class="tip" style="top:58%;left:12%"><b>Камни-бойцы <small>≈1 ч</small></b><p>Известняковые стражи у берега — их видно только с воды.</p></div>
+            <span class="pin on" style="left:19%;top:58%">2</span>
+            <span class="pin" style="left:37%;top:9%">3</span>
+            <div class="tip" style="top:5%;left:auto;right:4%;width:46%"><b>Камни-бойцы <small>≈1 ч</small></b><p>Известняковые стражи у берега — их видно только с воды.</p></div>
           </div>
         </div>
       </div>
     </article>
 
     <article class="idea">
-      <div class="txt rv"><span class="meta">Блок 03 · Каталог «Куда едем»</span><h3>Лента фото разного размера</h3><p>Вместо сетки одинаковых карточек — живая лента, как журнальный разворот. Под фото только название и дата.</p>
+      <div class="txt rv"><span class="n">03</span><h3>Лента фото разного размера</h3><p>Вместо сетки одинаковых карточек — живая лента, как журнальный разворот. Под фото только название и дата.</p>
         <figure class="ref"><div class="im"><img src="assets/img/vref2.jpg" alt="Референс: лента туров" loading="lazy" style="object-position:50% 50%"></div><figcaption><b>Референс</b><span>светлый сайт, фото разного размера</span></figcaption></figure></div>
       <div class="stage rv ui cat">
         <div class="bar"><b>Куда едем <span>в 2027</span></b><div class="chips"><span class="on">Все</span><span>Туры</span><span>Регулярные</span><span>Мероприятия</span><span>Гидроциклы</span></div></div>
@@ -429,7 +428,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
     </article>
 
     <article class="idea">
-      <div class="txt rv"><span class="meta">Блок 04 · Вход для команды</span><h3>Новый тур — за пять минут</h3><p>Никита и Катя сами добавляют выезды, меняют даты, цены и фото. Без программиста и без лишних кнопок.</p></div>
+      <div class="txt rv"><span class="n">04</span><h3>Новый тур за 5 минут</h3><p>Никита и Катя сами добавляют выезды, меняют даты, цены и фото. Без программиста и без лишних кнопок.</p></div>
       <div class="stage rv ui">
         <div class="adm">
           <div class="list">
@@ -457,7 +456,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
 <!-- ============ 4. СТИЛЬ ============ -->
 <section class="sec wrap" id="style" style="padding-top:0">
   <div class="sec-head rv">
-    <span class="kicker">Стиль сайта</span>
+    <span class="kicker">05 · Стиль сайта</span>
     <h2>Продают фотографии, <span class="g">а не плашки</span></h2>
     <p class="lead">Бренд клуба остаётся — логотип, слоган, характер. Меняем подачу: светлее, тише, дороже.</p>
   </div>
@@ -466,7 +465,7 @@ p{margin:0;max-width:65ch;text-wrap:pretty}
     <div class="st rv"><span class="n">02</span><div class="vis"><div class="sw"><span style="background:#F3F0EA">Фон</span><span>Плитки</span><span style="background:#1B1B1B;color:#9a9a9a">Текст</span></div></div><h3>Светлая основа</h3><p>Тёплый белый фон, белые карточки, графитовый текст. Без жёлтых и тёмных плашек.</p></div>
     <div class="st rv"><span class="n">03</span><div class="vis"><div class="sw"><span style="background:#B9CAD6">Небо</span><span style="background:#8A9670;color:#eef">Хвоя</span><span style="background:#D8CDBA">Берег</span><span style="background:#9C9790;color:#eee">Камень</span></div></div><h3>Оттенки природы</h3><p>Если нужен цвет в интерфейсе — только приглушённые тона из фото клуба.</p></div>
     <div class="st rv"><span class="n">04</span><div class="vis"><div class="dotline"><div><span><i></i>Ближайший выезд</span><span>22–25 января</span></div><div><span>Плато Маньпупунёр</span><span>Март</span></div><div><span>Курилы</span><span>Август</span></div></div></div><h3>Оранжевый — одной точкой</h3><p>Фирменный цвет только на самом важном: ближайший выезд, активный пункт.</p></div>
-    <div class="st rv"><span class="n">05</span><div class="vis"><div class="aa">Аа<small>Inter Tight · 300 и 500</small></div></div><h3>Один лаконичный шрифт</h3><p>Крупно и тонко, без капса и обводок. Читается на телефоне и в Telegram.</p></div>
+    <div class="st rv"><span class="n">05</span><div class="vis"><div class="aa">Аа<small>Inter Tight · 400 и 500</small></div></div><h3>Один лаконичный шрифт</h3><p>Крупно и тонко, без капса и обводок. Читается на телефоне и в Telegram.</p></div>
     <div class="st rv"><span class="n">06</span><div class="vis"><a class="pair" href="#price"><span>Связаться с Катей</span><span class="i"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8 8 2M3 2h5v5"/></svg></span></a></div><h3>Одна кнопка на экран</h3><p>Каждый экран ведёт к одному действию. Остальное — обычные ссылки.</p></div>
   </div>
 </section>
